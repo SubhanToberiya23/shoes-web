@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zakh Shoes </title>
+  <style>
+    :root{
+      --wine:#7b0f1a; /* wine red */
+      --wine-dark:#50090f;
+      --black:#0b0b0b;
+      --muted:#9ca3af;
+      --card:#0f1723;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--black),#111827);color:#fff}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:linear-gradient(90deg,rgba(0,0,0,0.4),transparent);position:sticky;top:0;z-index:30}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--wine),var(--wine-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;font-weight:600}
+    .search{display:flex;align-items:center;background:rgba(255,255,255,0.03);border-radius:10px;padding:8px 10px;gap:8px}
+    .search input{border:0;outline:0;background:transparent;color:inherit;font-size:14px}
+    .hero{padding:36px 22px;display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:22px}
+    h1{font-size:30px;margin:0 0 10px;color:#fff}
+    p.lead{color:var(--muted);margin:0 0 14px}
+    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--wine);color:white;text-decoration:none;font-weight:700}
+    .hero-visual{display:flex;align-items:center;justify-content:center}
+    .mockup{width:100%;max-width:420px;border-radius:12px;overflow:hidden;box-shadow:0 18px 48px rgba(11,11,11,0.6)}
+    .controls{display:flex;gap:10px;align-items:center;padding:14px 22px}
+    .filters{display:flex;gap:8px}
+    .chip{background:transparent;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);font-weight:600;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 22px 48px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:10px;box-shadow:0 8px 20px rgba(2,6,23,0.3);display:flex;flex-direction:column}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:8px}
+    .card .meta{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+    .price{font-weight:800}
+    .muted{color:var(--muted);font-weight:600}
+    .badge{background:var(--wine);color:white;padding:6px 8px;border-radius:8px;font-weight:700}
+    button.btn{border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;background:transparent;color:inherit}
+    button.primary{background:var(--wine);color:white}
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+    .cart-panel{position:fixed;right:20px;top:80px;width:360px;background:linear-gradient(180deg,#0b1320,#07101a);border-radius:12px;padding:14px;box-shadow:0 30px 80px rgba(2,6,23,0.6);max-height:70vh;overflow:auto;display:none;z-index:60}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal .sheet{width:min(920px,95%);background:linear-gradient(180deg,#07101a,#061018);border-radius:12px;padding:18px;display:flex;gap:18px}
+    .sheet img{width:360px;height:360px;object-fit:cover;border-radius:8px}
+    .sheet .info{flex:1}
+    .auth-panel{min-width:320px;padding:12px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent)}
+    footer{padding:24px 22px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+    @media (max-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr 360px} }
+    @media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:12px 16px}.hero{grid-template-columns:1fr;gap:16px;padding:18px}.hero-visual{order:-1}.hero-card{padding:18px}.controls{flex-direction:column;align-items:stretch;padding:12px 16px}.search{width:100%}.cart-panel{right:12px;left:12px;width:auto}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}.logo .mark{width:38px;height:38px}}
+ 
+ html, body {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+ 
+ </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">ZS</div>
+      <div>
+        <div style="font-weight:800">Zakh Shoes</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Authentic • Luxury</div>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-link" href="#">Men</a>
+      <a class="nav-link" href="#">Women</a>
+      <a class="nav-link" href="#">New</a>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#94a3b8" d="M21 21l-4.35-4.35"></path><path fill="#94a3b8" d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"></path></svg>
+        <input id="searchInput" placeholder="Search shoes, e.g., running" />
+      </div>
+      <button class="btn" id="authBtn">Login</button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn" id="cartToggle" title="Cart">
+          🛒
+          <div class="cart-count" id="cartCount">0</div>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Step up your style — every pair tells a story.</h1>
+      <p class="lead">Crafted for comforts. Designed for confidence</p>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#products" class="cta">Shop All</a>
+        <button class="btn" onclick="filterBy('running')">Running</button>
+        <button class="btn" onclick="filterBy('training')">Training</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mockup">
+        <img src="hero img.jpg" alt="shoe mockup" style="width:100%;height:100%;display:block">
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="filters">
+      <div class="chip" onclick="showAll()">All</div>
+      <div class="chip" onclick="filterBy('running')">Running</div>
+      <div class="chip" onclick="filterBy('lifestyle')">Lifestyle</div>
+      <div class="chip" onclick="filterBy('training')">Training</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <select id="sort" onchange="applySort()" style="padding:8px;border-radius:10px;border:0;background:transparent;color:inherit">
+        <option value="default">Sort</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <main id="products" class="grid" aria-live="polite">
+  
+  </main>
+
+  <div class="cart-panel" id="cartPanel" aria-hidden="true">
+    <h3>Your cart</h3>
+    <div id="cartList"></div>
+    <div class="cart-footer">
+      <strong id="cartTotal">Total: PKR 0</strong>
+      <button class="btn primary" id="checkoutBtn">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="sheet">
+      <img id="modalImg" src="" alt="">
+      <div class="info">
+        <h2 id="modalTitle">Title</h2>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <div class="badge" id="modalTag">NEW</div>
+          <div style="font-weight:800" id="modalPrice">PKR 0</div>
+        </div>
+        <p id="modalDesc" class="muted">Description</p>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <label>Size</label>
+          <select id="sizeSelect">
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+            <option>10</option>
+          </select>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:8px">
+          <button class="btn primary" id="modalAdd">Add to cart</button>
+          <button class="btn" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="sheet" style="max-width:720px;display:flex;gap:12px;align-items:stretch">
+      <div class="auth-panel">
+        <h3 id="authTitle">Sign in</h3>
+        <div style="margin-top:8px">
+          <input id="email" placeholder="Email" style="width:100%;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:inherit;margin-bottom:8px" />
+          <input id="password" type="password" placeholder="Password" style="width:100%;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:inherit;margin-bottom:8px" />
+          <button class="btn primary" id="authAction">Sign in</button>
+          <div style="margin-top:8px;color:var(--muted)" id="authNote">Don't have an account? <a href="#" id="toggleAuth">Sign up</a></div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">(Demo uses Firebase Email/Password auth.)</div>
+        </div>
+      </div>
+      <div style="flex:1;padding:12px;display:flex;flex-direction:column;justify-content:center">
+        <div style="color:var(--muted);">Quick tips:</div>
+        <ul style="color:var(--muted);margin-top:8px">
+          <li>After sign in, carts are synced to your account.</li>
+          <li>Orders are saved to Realtime Database under <code>/orders</code>.</li>
+          <li>Replace Firebase config (below) with your project keys.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <strong>Zakh Shoes</strong>
+      <div class="muted">© 2025 Zakh Shoes — Winter Edition</div>
+    </div>
+    <div class="muted">Follow us: <a href="https://www.instagram.com/zakhshoes_pk/?igsh=bTFvOW90am5sZTd5#">• Instagram </a>
+      <a href="https://www.facebook.com/people/Zakh-Shoes-20/61565430923848/">• Facebook </a>
+      <a href="https://www.tiktok.com/@zakh_shoes.pk?_r=1&_t=ZS-910dXY7TjDk">• Tik Tok</a></div>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <script>
+    // ====== FIREBASE CONFIG - injected as you provided ======
+    const firebaseConfig = {
+      apiKey: "AIzaSyBJePI3x7X3Lo4rYM5tUoppBCU2sn2Vakk",
+      authDomain: "zakhshoes-835c4.firebaseapp.com",
+      projectId: "zakhshoes-835c4",
+      storageBucket: "zakhshoes-835c4.firebasestorage.app",
+      messagingSenderId: "880461451025",
+      appId: "1:880461451025:web:a6438eea48d80bb98f86b0",
+      measurementId: "G-Q3KC0VHTT6"
+    };
+    // ======================================================
+
+    // initialize firebase (compat)
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database(); // Realtime Database (compat)
+
+    // Sample product data
+    const products = [
+      {id:1,name:'AJ1 PINK',price:5900,tag:'Running',category:'running',img:'https://www.resellzonecesena.com/cdn/shop/files/air-jordan-1-retro-high-og-atmosphere-dd9335-641-resellzone.jpg?v=1717596746',desc:'Lightweight running shoes with responsive foam.'},
+      {id:2,name:'AJ1 CHICAGO',price:4500,tag:'Lifestyle',category:'lifestyle',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6ZBPxfhGXZcHd23oVrQAfqZNMEHpdsnNqcA&s',desc:'Everyday sneakers with premium materials.'},
+      {id:3,name:'AJ1 MOCHA',price:5200,tag:'Training',category:'training',img:'https://prelovedtreasures.pk/cdn/shop/files/nike-mens-air-jordan-1-retro-high-og-dark-mocha-shoes-size-45-555088-105.jpg?v=1729862205',desc:'Stable training shoes for gym and crossfit.'},
+      {id:4,name:'AJ1 UNC BLUE',price:6700,tag:'Running',category:'running',img:'https://www.hopkicks.pk/image/cache/catalog/2025/Nov-25/I-shoes/21/1-1100x1100.jpg',desc:'Maximum cushioning and comfort for long runs.'},
+      {id:5,name:'AJ1 TAXI',price:4800,tag:'Lifestyle',category:'lifestyle',img:'https://d2cva83hdk3bwc.cloudfront.net/jordan-1-retro-high-og-yellow-toe-2.jpg',desc:'Casual sneaker with retro vibe.'},
+      {id:6,name:'AJ1 FORREST',price:7300,tag:'Running',category:'running',img:'https://d31wxntiwn0x96.cloudfront.net/gemtpn/productimages/4405_2.jpeg?etag=%227cb3631d2b4fbbd80858ad7184a7748f%22&width=800&height=600&nostretch',desc:'Race-ready shoe with plate-like responsiveness.'},
+      {id:7,name:'AJ1 MAROON',price:4100,tag:'Training',category:'training',img:'https://crepdogcrew.com/cdn/shop/products/AirJordan1RetroHighOGBordeaux.jpg?v=1755097275&width=2048',desc:'Lightweight shoe built for lateral movement.'},
+      {id:8,name:'  RETRO 4 RED CEMENT',price:3600,tag:'Lifestyle',category:'lifestyle',img:'https://www.hopkicks.pk/image/cache/catalog/2024/APRIL%2024/ISHOES/PAR%202/42/1111-1100x1100.jpg',desc:'Easy on/off shoe for busy days.'}
+    ];
+
+    // App state
+    let state = {filtered: products.slice(), cart: [], user: null};
+
+    function formatPKR(n){return 'PKR ' + n.toLocaleString('en-PK');}
+
+    // Render products
+    function renderProducts(list = state.filtered){
+      const grid = document.getElementById('products');
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <div style="padding-top:8px;display:flex;flex-direction:column;flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">${p.name}</div>
+                <div class="muted">${p.tag}</div>
+              </div>
+              <div class="price">${formatPKR(p.price)}</div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <button class="btn" onclick="openModal(${p.id})">Details</button>
+              <button class="btn primary" onclick="addToCart(${p.id})">Add</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filters & sort
+    function showAll(){state.filtered = products.slice(); renderProducts();}
+    function filterBy(cat){state.filtered = products.filter(p=>p.category===cat); renderProducts();}
+    function applySort(){
+      const val = document.getElementById('sort').value;
+      if(val==='price-asc') state.filtered.sort((a,b)=>a.price-b.price);
+      else if(val==='price-desc') state.filtered.sort((a,b)=>b.price-a.price);
+      else state.filtered = state.filtered.slice();
+      renderProducts();
+    }
+
+    // Modal product
+    function openModal(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalPrice').textContent = formatPKR(p.price);
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('productModal').style.display='flex';
+      document.getElementById('productModal').setAttribute('aria-hidden','false');
+      document.getElementById('productModal').dataset.productId = id;
+    }
+    function closeModal(){document.getElementById('productModal').style.display='none';document.getElementById('productModal').setAttribute('aria-hidden','true');}
+
+    // CART - local + sync to Realtime DB when logged in
+    function loadCartFromLocal(){
+      try{ const saved = localStorage.getItem('zs_cart'); if(saved) state.cart = JSON.parse(saved); }catch(e){state.cart=[]}
+    }
+    function saveCartToLocal(){ localStorage.setItem('zs_cart', JSON.stringify(state.cart)); }
+
+    async function syncCartToRTDB(){
+      if(!state.user) return; // only sync for logged-in users
+      const uid = state.user.uid;
+      const cartRef = db.ref('carts/' + uid);
+      try{
+        await cartRef.set({items: state.cart, updatedAt: firebase.database.ServerValue.TIMESTAMP});
+      }catch(e){console.error('sync cart error', e)}
+    }
+
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      const existing = state.cart.find(i=>i.id===id);
+      if(existing) existing.qty++;
+      else state.cart.push({id:p.id,name:p.name,price:p.price,img:p.img,qty:1});
+      updateCartUI(); saveCartToLocal(); if(state.user) syncCartToRTDB();
+    }
+
+    function updateCartUI(){
+      document.getElementById('cartCount').textContent = state.cart.reduce((s,i)=>s+i.qty,0);
+      const list = document.getElementById('cartList');list.innerHTML='';
+      let total = 0;
+      state.cart.forEach(item=>{
+        total += item.price * item.qty;
+        const div = document.createElement('div');div.className='cart-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" />
+          <div style="flex:1">
+            <div style="font-weight:800">${item.name}</div>
+            <div class="muted">${formatPKR(item.price)} x ${item.qty}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button class="btn" onclick="changeQty(${item.id},1)">+</button>
+            <button class="btn" onclick="changeQty(${item.id},-1)">-</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+      document.getElementById('cartTotal').textContent = 'Total: ' + formatPKR(total);
+    }
+    function changeQty(id,delta){
+      const itm = state.cart.find(i=>i.id===id); if(!itm) return;
+      itm.qty += delta; if(itm.qty<=0) state.cart = state.cart.filter(i=>i.id!==id);
+      updateCartUI(); saveCartToLocal(); if(state.user) syncCartToRTDB();
+    }
+
+    document.getElementById('cartToggle').addEventListener('click', ()=>{
+      const panel = document.getElementById('cartPanel');
+      panel.style.display = panel.style.display==='block' ? 'none' : 'block';
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      state.filtered = products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.tag.toLowerCase().includes(q));
+      renderProducts();
+    });
+
+    // ===== AUTH UI =====
+    const authModal = document.getElementById('authModal');
+    const authBtn = document.getElementById('authBtn');
+    const authAction = document.getElementById('authAction');
+    const authTitle = document.getElementById('authTitle');
+    const toggleAuth = document.getElementById('toggleAuth');
+    let isSignIn = true;
+
+    authBtn.addEventListener('click', ()=>{ openAuthModal(); });
+    toggleAuth.addEventListener('click', (e)=>{ e.preventDefault(); isSignIn = !isSignIn; renderAuth(); });
+
+    function openAuthModal(){ isSignIn = true; renderAuth(); authModal.style.display='flex'; }
+    function closeAuthModal(){ authModal.style.display='none'; }
+    function renderAuth(){ authTitle.textContent = isSignIn ? 'Sign in' : 'Sign up'; authAction.textContent = isSignIn ? 'Sign in' : 'Create account'; document.getElementById('toggleAuth').textContent = isSignIn ? 'Sign up' : 'Sign in'; }
+
+    authAction.addEventListener('click', async ()=>{
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value;
+      if(!email||!pass){alert('Enter email & password');return}
+      try{
+        if(isSignIn){
+          await auth.signInWithEmailAndPassword(email, pass);
+        }else{
+          const userCred = await auth.createUserWithEmailAndPassword(email, pass);
+          // create a cart record for user in RTDB
+          await db.ref('carts/' + userCred.user.uid).set({items:[],createdAt: firebase.database.ServerValue.TIMESTAMP});
+        }
+        closeAuthModal();
+      }catch(e){alert('Auth error: '+e.message)}
+    });
+
+    // Close modals on outside click
+    document.getElementById('productModal').addEventListener('click', (e)=>{ if(e.target===document.getElementById('productModal')) closeModal(); });
+    document.getElementById('authModal').addEventListener('click', (e)=>{ if(e.target===document.getElementById('authModal')) closeAuthModal(); });
+
+    // Sync UI with auth state
+    auth.onAuthStateChanged(async user=>{
+      state.user = user;
+      if(user){
+        authBtn.textContent = 'Account';
+        // load cart from Realtime DB and merge with local
+        try{
+          const cartSnap = await db.ref('carts/' + user.uid).once('value');
+          const remote = cartSnap && cartSnap.val() && cartSnap.val().items ? cartSnap.val().items : [];
+          // merge: sum quantities for same product
+          loadCartFromLocal();
+          const merged = {};
+          [...state.cart, ...remote].forEach(i=>{ if(!i) return; if(!merged[i.id]) merged[i.id] = {...i}; else merged[i.id].qty += i.qty; });
+          state.cart = Object.values(merged);
+          await syncCartToRTDB(); // push merged
+          saveCartToLocal();
+          updateCartUI();
+        }catch(e){console.error('load remote cart', e)}
+      }else{
+        authBtn.textContent = 'Login';
+        loadCartFromLocal(); updateCartUI();
+      }
+    });
+
+    // BUY / ORDER
+    document.getElementById('checkoutBtn').addEventListener('click', async ()=>{
+      if(state.cart.length===0){alert('Cart is empty');return}
+      if(!state.user){ if(!confirm('You need to sign in to complete purchase. Sign in now?')) return; openAuthModal(); return }
+      // create order
+      const order = {
+        userId: state.user.uid,
+        items: state.cart,
+        total: state.cart.reduce((s,i)=>s+i.price*i.qty,0),
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        status: 'pending'
+      };
+      try{
+        const resRef = await db.ref('orders').push(order);
+        // clear cart
+        state.cart = [];
+        await syncCartToRTDB(); saveCartToLocal(); updateCartUI();
+        alert('Order placed! Order ID: '+resRef.key);
+      }catch(e){alert('Order failed: '+e.message)}
+    });
+
+    // INIT
+    loadCartFromLocal(); renderProducts(); updateCartUI();
+
+    // Modal add button
+    document.getElementById('modalAdd').addEventListener('click', ()=>{ const id = Number(document.getElementById('productModal').dataset.productId); addToCart(id); closeModal(); });
+  </script>
+
+  <!-- NOTES FOR DEPLOYMENT (readme):
+       1) In Firebase Console -> Authentication -> enable Email/Password sign-in.
+       2) In Realtime Database, ensure the DB URL matches: https://zakhshoes-835c4-default-rtdb.firebaseio.com/
+       3) Recommended RTDB rules for production (example):
+          {
+            "rules": {
+              "carts": {
+                "$uid": {
+                  ".read": "auth != null && auth.uid === $uid",
+                  ".write": "auth != null && auth.uid === $uid"
+                }
+              },
+              "orders": {
+                ".read": "auth != null",
+                ".write": "auth != null"
+              }
+            }
+          }
+       For quick testing only (NOT recommended for production) you can temporarily set:
+         {
+           "rules": { ".read": true, ".write": true }
+         }
+  -->
+       <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #000, #4b0000);
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .product-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .product {
+      background: #1b1b1b;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+      overflow: hidden;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 2px solid #880000;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    .product p {
+      color: #ccc;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #880000, #000);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #a30000, #1a0000);
+    }
+
+    .reviews {
+      background: #141414;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .star {
+      color: gold;
+    }
+
+    footer {
+      background: linear-gradient(180deg, #000, #4b0000);
+      padding: 40px 20px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: #ffcccc;
+      margin-bottom: 15px;
+    }
+
+    footer a {
+      color: #ddd;
+      text-decoration: none;
+      display: block;
+      margin: 5px 0;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .copyright {
+      text-align: center;
+      background: #111;
+      padding: 15px;
+      color: #bbb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Zakh Shoes</header>
+
+  <div class="product-container">
+    <div class="product">
+      <img src="aj1 panda.jpg" alt="Air Jordan 1">
+      <h3>Nike Air Jordan 1</h3>
+      <p>PKR 5,500</p>
+      <button class="btn">Add to Cart</button>
+      <button class="btn">Buy Now</button>
+      <div class="reviews">
+        <p>⭐️⭐️⭐️⭐️⭐️ Bhai ye shoes kamaal ke hain 😍 Quality top level!</p>
+        <p>⭐️⭐️⭐️⭐️ Fit bilkul perfect aaya, maza agaya 🔥</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ Honestly didn’t expect this quality, 10/10!</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="retro 4.webp" alt="Air Jordan 4">
+      <h3>Air Jordan 4 Retro</h3>
+      <p>PKR 5,800</p>
+      <button class="btn">Add to Cart</button>
+      <button class="btn">Buy Now</button>
+      <div class="reviews">
+        <p>⭐️⭐️⭐️⭐️⭐️ Bhai color bohot classy hai ❤️</p>
+        <p>⭐️⭐️⭐️⭐️ Fit perfect, lightweight aur stylish look 🔥</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ Definitely worth the price 😍</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="aj1 mocha x travis.jpg" alt="Limited Edition Jordan">
+      <h3>Jordan 1 OG Macha </h3>
+      <p>PKR 6,200</p>
+      <button class="btn">Add to Cart</button>
+      <button class="btn">Buy Now</button>
+      <div class="reviews">
+        <p>⭐️⭐️⭐️⭐️⭐️ Bhai ye limited edition toh dream shoes hain 💯</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ Delivery fast thi aur packaging bhi solid!</p>
+        <p>⭐️⭐️⭐️⭐️ Perfect fit aur comfort top class 🏆</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <h3>About Zakh Shoes</h3>
+      <p>We bring premium sneakers with comfort, style, and trust — just like the top brands but at better prices.</p>
+    </div>
+
+    <div>
+      <h3>Customer Support</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Track Your Order</a>
+    </div>
+
+    <div>
+      <h3>Follow Us</h3>
+    <a href="https://www.instagram.com/zakhshoes_pk/?igsh=bTFvOW90am5sZTd5#"> Instagram </a>
+      <a href="https://www.facebook.com/people/Zakh-Shoes-20/61565430923848/"> Facebook </a>
+      <a href="https://www.tiktok.com/@zakh_shoes.pk?_r=1&_t=ZS-910dXY7TjDk"> Tik Tok</a>
+    </div>
+
+    <div>
+      <h3>Since 2023</h3>
+      <p>Zakh Shoes — Built for Passion, Style, and Street Confidence.</p>
+    </div>
+  </footer>
+
+  <div class="copyright">
+    © 2023–2025 Zakh Shoes. All Rights Reserved.
+  </div>
+  <script>
+    
+  </script>
+</body>
+</html>
